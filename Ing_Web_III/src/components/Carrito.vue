@@ -16,7 +16,8 @@
             {{ item.nombre }} (x{{ item.cantidad }})
           </v-list-item-title>
           <v-list-item-subtitle>
-            ${{ item.precio }} c/u → Subtotal: ${{ item.subtotal }}
+            {{ formatPrice(item.precio) }} c/u → 
+            Subtotal: {{ formatPrice(item.subtotal) }}
           </v-list-item-subtitle>
         </v-list-item-content>
 
@@ -24,7 +25,7 @@
           <v-btn icon color="red" @click="quitar(item.id)">
             <v-icon>mdi-minus</v-icon>
           </v-btn>
-          <v-btn icon color="green" @click="agregar(item.id)">
+          <v-btn icon color="green" @click="agregar(item)">
             <v-icon>mdi-plus</v-icon>
           </v-btn>
         </v-list-item-action>
@@ -33,19 +34,13 @@
 
     <v-divider class="my-4"></v-divider>
 
-    <h3>Total: ${{ total }}</h3>
+    <h3>Total: {{ formatPrice(total) }}</h3>
   </v-container>
 </template>
 
 <script>
 export default {
   name: "Carrito",
-  props: {
-    productos: {
-      type: Array,
-      required: true
-    }
-  },
   data() {
     return {
       items: []
@@ -57,11 +52,10 @@ export default {
     }
   },
   methods: {
-    addToCart(id) {
-      const producto = this.productos.find(p => p.id === id)
+    addToCart(producto) {
       if (!producto) return
 
-      const item = this.items.find(i => i.id === id)
+      const item = this.items.find(i => i.id === producto.id)
       if (item) {
         item.cantidad++
         item.subtotal = item.cantidad * item.precio
@@ -86,8 +80,14 @@ export default {
         }
       }
     },
-    agregar(id) {
-      this.addToCart(id)
+    agregar(producto) {
+      this.addToCart(producto)
+    },
+    formatPrice(value) {
+      return new Intl.NumberFormat("es-AR", {
+        style: "currency",
+        currency: "ARS"
+      }).format(value)
     }
   }
 }

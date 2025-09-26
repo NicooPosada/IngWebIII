@@ -13,7 +13,7 @@
         <v-form @submit.prevent="login">
           <v-text-field
             v-model="usuario"
-            label="Usuario"
+            label="Usuario (email)"
             prepend-inner-icon="mdi-account"
             outlined
             dense
@@ -30,7 +30,7 @@
             required
           ></v-text-field>
 
-          <v-btn type="submit" color="black" block class="mt-4">
+          <v-btn :disabled="!formValido" type="submit" color="black" block class="mt-4">
             Ingresar
           </v-btn>
         </v-form>
@@ -48,12 +48,29 @@ export default {
       password: ""
     };
   },
+  computed: {
+    formValido() {
+      return (
+        this.usuario.includes("@") &&
+        this.password.trim().length >= 6
+      );
+    }
+  },
   methods: {
     login() {
-      if (this.usuario.trim() === "" || this.password.trim() === "") {
-        alert("Por favor complete todos los campos");
+      if (!this.formValido) {
+        alert("Complete los campos correctamente");
         return;
       }
+
+      const user = {
+        email: this.usuario,
+        nombre: this.usuario.split("@")[0]
+      };
+
+      // Persistencia de sesión
+      localStorage.setItem("user", JSON.stringify(user));
+
       alert(`Bienvenido, ${this.usuario}`);
       this.$router.push("/productos");
     }

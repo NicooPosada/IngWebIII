@@ -33,8 +33,21 @@ const router = createRouter({
   routes
 })
 
+// 🚨 Guardia Global de Rutas
+router.beforeEach((to, from, next) => {
+  const user = JSON.parse(localStorage.getItem("user"))
+
+  if (!user && to.path !== "/") {
+    // si no está logueado y no va a login → redirigir
+    return next("/")
+  }
+
+  if (user && to.path === "/") {
+    // si ya hay sesión y va a login → mandarlo a productos
+    return next("/productos")
+  }
+
+  next()
+})
+
 export default router
-
-
-
-

@@ -14,7 +14,7 @@
     </v-row>
   </v-container>
 
-  <!-- Footer fuera de v-container para asegurarse de que ocupe todo el ancho -->
+  <!-- Footer -->
   <v-footer class="footer">
     <v-row class="justify-center" style="width: 100%; margin: 0;">
       <v-col class="text-center" cols="12">
@@ -34,15 +34,15 @@ export default {
   data() {
     return {
       productos: [
-        { id: 1, nombre: 'Remera', precio: 15000 },
-        { id: 2, nombre: 'Pantalón', precio: 25000 },
-        { id: 3, nombre: 'Campera', precio: 40000 },
-        { id: 4, nombre: 'Camisa', precio: 29000 },
-        { id: 5, nombre: 'Gorra', precio: 12000 },
-        { id: 6, nombre: 'Short', precio: 10000 },
-        { id: 7, nombre: 'Zapatilla', precio: 60000 },
-        { id: 8, nombre: 'Jean', precio: 39000 },
-        { id: 9, nombre: 'Buzo', precio: 28000 }
+        { id: 1, nombre: 'Remera', precio: 15000, stock: 8, imagen: 'https://jc-moda.com/wp-content/uploads/2025/09/DSC3098-600x840.jpg' },
+        { id: 2, nombre: 'Pantalón', precio: 25000, stock: 5, imagen: 'https://jc-moda.com/wp-content/uploads/2025/07/DSC5354-600x840.jpg' },
+        { id: 3, nombre: 'Campera', precio: 40000, stock: 2, imagen: 'https://jc-moda.com/wp-content/uploads/2025/06/17.png' },
+        { id: 4, nombre: 'Camisa', precio: 29000, stock: 10, imagen: 'https://jc-moda.com/wp-content/uploads/2025/09/DSC3190-600x840.jpg' },
+        { id: 5, nombre: 'Cinturón', precio: 12000, stock: 0, imagen: 'https://jc-moda.com/wp-content/uploads/2025/06/1-600x849.png' },
+        { id: 6, nombre: 'Bermuda', precio: 10000, stock: 6, imagen: 'https://jc-moda.com/wp-content/uploads/2025/08/DSC0101.jpg' },
+        { id: 7, nombre: 'Zapatilla', precio: 60000, stock: 4, imagen: 'https://jc-moda.com/wp-content/uploads/2025/01/Art.-132219010-zapatillas-rio-base-alta-600x849.jpg' },
+        { id: 8, nombre: 'Jean', precio: 39000, stock: 3, imagen: 'https://jc-moda.com/wp-content/uploads/2025/09/DSC5819-600x840.jpg' },
+        { id: 9, nombre: 'Buzo', precio: 28000, stock: 7, imagen: 'https://jc-moda.com/wp-content/uploads/2025/06/31-1-600x849.png' }
       ]
     }
   },
@@ -58,17 +58,15 @@ export default {
 .main-container {
   display: flex;
   flex-direction: column;
-  min-height: 100vh; /* Hace que la página ocupe toda la altura de la ventana */
-  padding-bottom: 50px; /* Agrega un poco de espacio en la parte inferior */
+  min-height: 100vh;
+  padding-bottom: 50px;
 }
 
 footer {
   background-color: #000000;
   color: white;
   padding: 10px 0;
-  width: 100%; /* Asegura que ocupe todo el ancho */
-  position: relative;
-  bottom: 0;
+  width: 100%;
   text-align: center;
 }
 </style>

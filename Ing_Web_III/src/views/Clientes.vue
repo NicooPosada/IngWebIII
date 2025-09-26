@@ -1,6 +1,5 @@
 <template>
   <div class="pa-4">
-<!--<h1>Clientes</h1>-->
     <RegistroCliente />
   </div>
 </template>
